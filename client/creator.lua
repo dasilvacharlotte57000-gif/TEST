@@ -18,6 +18,10 @@ function OpenCreator()
     }, function(data, menu)
         menu.close()
         local sex = data.current.value
+        if not sex then
+            print("[DEBUG] Aucun genre sélectionné, abort !")
+            return
+        end
         -- Applique le skin ESX de base (avec skinchanger)
         if sex == "male" then
             TriggerEvent('skinchanger:loadDefaultModel', true)
@@ -30,6 +34,7 @@ function OpenCreator()
                 sex = 0,
                 model = "mp_m_freemode_01"
             })
+            ESX.ShowNotification("Skin homme de base appliqué ! Utilise la boutique pour te custom.")
         else
             TriggerEvent('skinchanger:loadDefaultModel', false)
             Wait(300)
@@ -41,19 +46,19 @@ function OpenCreator()
                 sex = 1,
                 model = "mp_f_freemode_01"
             })
+            ESX.ShowNotification("Skin femme de base appliqué ! Utilise la boutique pour te custom.")
         end
-        ESX.ShowNotification("Skin de base appliqué ! Utilise la boutique ou le coiffeur pour la customisation complète.")
     end, function(data, menu)
         menu.close()
     end)
 end
 
--- Ouvre le menu au premier spawn si aucun skin n'est enregistré (optionnel/ recommandé)
+-- Ouvre le menu au premier spawn si aucun skin n'est enregistré (optionnel/recommandé)
 AddEventHandler('playerSpawned', function()
     ESX.TriggerServerCallback('esx_skin:getPlayerSkin', function(skin)
         if not skin or not skin.sex then
             OpenCreator()
-            ESX.ShowNotification("Bienvenue ! Commence par créer ton personnage.")
+            ESX.ShowNotification("Bienvenue ! Commence par créer ton personnage.")
         end
     end)
 end)
